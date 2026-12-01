@@ -16,17 +16,17 @@ export class LivroListaComponent implements OnInit {
 
   constructor(private servEditora: ControleEditoraService, private servLivros: ControleLivrosService) { }
 
-  ngOnInit(): void {
+  ngOnInit() {
     this.editoras = this.servEditora.getEditoras();
     this.livros = this.servLivros.obterLivros();
   }
 
-  excluir = (codigo: number): void => {
+  excluir = (codigo: number) => {
     this.servLivros.excluir(codigo);
     this.livros = this.servLivros.obterLivros();
   }
 
-  obterNome = (codEditora: number): string => {
+  obterNome = (codEditora: number) => {
     return this.servEditora.getNomeEditora(codEditora);
   }
 }

@@ -29,17 +29,23 @@ export class ControleLivrosService {
     }
   ];
 
-  obterLivros(): Array<Livro> {
+  obterLivros() {
     return this.livros;
   }
 
-  incluir(livro: Livro): void {
-    livro.codigo = Math.max(...this.livros.map(l => l.codigo)) + 1;
+  incluir(livro: Livro) {
+    let maior = 0;
+    for (let i = 0; i < this.livros.length; i++) {
+      if (this.livros[i].codigo > maior) {
+        maior = this.livros[i].codigo;
+      }
+    }
+    livro.codigo = maior + 1;
     this.livros.push(livro);
   }
 
-  excluir(codigo: number): void {
-    const indice = this.livros.findIndex(l => l.codigo == codigo);
+  excluir(codigo: number) {
+    let indice = this.livros.findIndex(livro => livro.codigo == codigo);
     this.livros.splice(indice, 1);
   }
 }

@@ -11,11 +11,12 @@ export class ControleEditoraService {
     { codEditora: 3, nome: 'Alta Books' }
   ];
 
-  getEditoras(): Array<Editora> {
+  getEditoras() {
     return this.editoras;
   }
 
-  getNomeEditora(codEditora: number): string {
-    return this.editoras.filter(e => e.codEditora == codEditora)[0].nome;
+  getNomeEditora(codEditora: number) {
+    let lista = this.editoras.filter(editora => editora.codEditora == codEditora);
+    return lista[0].nome;
   }
 }

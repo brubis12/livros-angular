@@ -18,11 +18,11 @@ export class LivroDadosComponent implements OnInit {
 
   constructor(private servEditora: ControleEditoraService, private servLivros: ControleLivrosService, private router: Router) { }
 
-  ngOnInit(): void {
+  ngOnInit() {
     this.editoras = this.servEditora.getEditoras();
   }
 
-  incluir = (): void => {
+  incluir = () => {
     this.livro.autores = this.autoresForm.split('\n');
     this.servLivros.incluir(this.livro);
     this.router.navigateByUrl('/lista');
